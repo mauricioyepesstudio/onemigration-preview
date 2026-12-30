@@ -1,0 +1,13 @@
+# GitHub Pages publica solo la web (index.html, app.js, styles.css, assets). Nada interno.
+exclude:
+  - "*.md"
+  - "*.txt"
+  - "*.zip"
+  - CRM_DASHBOARD_SAAS_LAURA.html
+  - DEMO_VISUAL_REAL_POSTS_DASHBOARD.html
+  - PRESENTACION_LAURA_PRO.html
+  - PRESENTACION_VISUAL_LAURA.html
+  - control-plane
+  - docs
+  - tests
+  - Second-Brain
