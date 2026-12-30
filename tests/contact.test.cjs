@@ -1,7 +1,11 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const { sendLead, receiptMessage } = require('../lead-delivery.js');
+// The helper lives inside app.js: the published site does not serve a separate file.
+const source = fs.readFileSync('app.js', 'utf8').split('/* delivery:start */')[1].split('/* delivery:end */')[0];
+const mod = { exports: {} };
+new Function('module', source)(mod);
+const { sendLead, receiptMessage } = mod.exports;
 
 test('unconfigured receiver never confirms delivery or makes a request', async () => {
   const result = await sendLead('', {}, { fetchImpl: () => { throw Error('must not call'); } });
@@ -39,5 +43,5 @@ test('separate attributed routes never include personal information', () => {
   assert.ok(links.some(u => u.pathname === '/'));
   for (const u of links) assert.deepEqual([...u.searchParams], [['ref', '1migration']]);
   assert.doesNotMatch(html, /Recibimos tu evaluación|js-magnet|Te avisaremos de cada cambio/);
-  assert.ok(html.indexOf('src="lead-delivery.js"') < html.indexOf('src="app.js"'));
+  assert.doesNotMatch(html, /src="lead-delivery\.js"/);
 });
